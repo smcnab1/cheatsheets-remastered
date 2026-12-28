@@ -401,7 +401,7 @@ test("real filesystem lock serialises independent command processes", async () =
     os = require("node:os"),
     path = require("node:path");
   const { spawn } = require("node:child_process");
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "cheatsheets-lock-test-"));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "cheatsheets lock test-"));
   try {
     await fs.writeFile(path.join(dir, "counter.json"), "0");
     await Promise.all(

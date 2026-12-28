@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const folder = fs.mkdtempSync(path.join(os.tmpdir(), "cheatsheets-import-"));
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), "cheatsheets import-"));
 after(() => fs.rmSync(folder, { recursive: true, force: true }));
 const read = (...args) => require("../.test-dist/local-markdown").readLocalMarkdown(...args);
 function file(name, content) {
@@ -43,6 +43,20 @@ for (const name of ["README.md", "_private.md", "notes@2.md", ".md"]) {
     assert.equal(result.content, "# Notes");
   });
 }
+test("local import derives the title from a filename with spaces", async () => {
+  const result = await read(file("Git Quick Reference.MD", "# Notes"));
+  assert.equal(result.title, "Git Quick Reference");
+  assert.equal(result.content, "# Notes");
+});
+
+test("local import reports access refusal", async (context) => {
+  const location = file("Restricted Notes.md", "# Notes");
+  context.mock.method(require("node:fs/promises"), "open", async () => {
+    throw Object.assign(new Error(), { code: "EACCES" });
+  });
+  await assert.rejects(read(location), /have permission/);
+  assert.equal(fs.readFileSync(location, "utf8"), "# Notes");
+});
 for (const [label, bytes] of [
   ["empty", Buffer.alloc(0)],
   ["whitespace", Buffer.from("\uFEFF \r\n\t")],
