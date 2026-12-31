@@ -19,6 +19,9 @@ test("copy preserves original Markdown and reports clipboard denial or a failed 
   const writes = [];
   const toasts = [];
   const { copySheet } = loadWith("../.test-dist/copy-sheet", {
+    "@raycast/utils": {
+      showFailureToast: (error, options) => toasts.push({ ...options, style: "failure", message: error.message }),
+    },
     "@raycast/api": {
       Clipboard: {
         copy(text) {
@@ -36,6 +39,8 @@ test("copy preserves original Markdown and reports clipboard denial or a failed 
   await copySheet(async () => {
     throw new Error("Unavailable");
   });
+  assert.equal(toasts[1].message, "Access denied");
+  assert.equal(toasts[2].message, "Unavailable");
   assert.deepEqual(writes, [source, source]);
   assert.deepEqual(
     toasts.map(({ style, title }) => [style, title]),
