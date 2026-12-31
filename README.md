@@ -4,7 +4,7 @@ Developer references, your own Markdown and GitHub cheatsheets in Raycast. Searc
 
 [Install from the Raycast Store](https://www.raycast.com/smcnab1/cheatsheets-remastered)
 
-![A Python cheatsheet in Raycast, with repository details](metadata/cheatsheets-remastered-1.png)
+![A Python cheatsheet in Raycast, with repository details](media/preview.png)
 
 Open **Show Cheatsheets** to browse the bundled [DevHints](https://devhints.io/) references. No account or setup is needed.
 
