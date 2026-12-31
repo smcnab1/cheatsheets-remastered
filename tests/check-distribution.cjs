@@ -37,7 +37,7 @@ const pkg = JSON.parse(read(path.join(distribution, "package.json")));
 assert.equal(pkg.name, "cheatsheets-remastered");
 assert.equal(pkg.author, "smcnab1");
 assert.equal(pkg.owner, undefined);
-assert.deepEqual(pkg.platforms, ["macOS"]);
+assert.deepEqual(pkg.platforms, ["macOS", "Windows"]);
 assert.deepEqual(
   pkg.commands.map((command) => command.name),
   ["show-cheatsheets", "create-custom-cheatsheet", "manage-custom-cheatsheets", "manage-repos"],

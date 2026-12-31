@@ -2,9 +2,9 @@
 
 Developer references, your own Markdown and GitHub cheatsheets in Raycast. Search your sheets, keep favorites and pick up where you left off.
 
-[Install from the Raycast Store](https://www.raycast.com/smcnab1/cheatsheets-remastered) · macOS
+[Install from the Raycast Store](https://www.raycast.com/smcnab1/cheatsheets-remastered)
 
-![A Python cheatsheet in Raycast, with repository details](metadata/cheatsheets-remastered-1.png)
+![A Python cheatsheet in Raycast, with repository details](media/preview.png)
 
 Open **Show Cheatsheets** to browse the bundled [DevHints](https://devhints.io/) references. No account or setup is needed.
 
@@ -17,7 +17,7 @@ Open **Show Cheatsheets** to browse the bundled [DevHints](https://devhints.io/)
 | Manage Custom Cheatsheets | Edit, delete or import personal sheets from Markdown files.      |
 | Repo Manager              | Add GitHub repositories and sync their Markdown for offline use. |
 
-Inside a sheet, use **Search Within Sheet** (`⌘F`) to find text or headings. **Copy Section Markdown** copies a section; **Copy Original Markdown** copies the complete source.
+Inside a sheet, use **Search Within Sheet** (`⌘F` on macOS or `Ctrl+F` on Windows) to find text or headings. **Copy Section Markdown** copies a section. **Copy Original Markdown** copies the complete source.
 
 To import an existing `.md` file, open **Manage Custom Cheatsheets** and choose **Import Markdown File** from Actions. This creates a personal copy without changing the original file.
 
